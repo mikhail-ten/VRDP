@@ -5,9 +5,17 @@ Site VRDP (Voirie, réseaux divers et paysage) construit avec Astro Starlight.
 ## Structure
 
 Le site est dans `Astro/`, les documents de référence dans `Structure/`.
-L’arborescence reprend la feuille **V2** de `../Structure/Arborescence.xlsx` :
-21 chapitres et 87 sous-chapitres, dans l’ordre du classeur. La feuille `old1`
-est une ancienne version et n’est pas utilisée.
+La structure et la liste des livrables proviennent uniquement de la feuille
+**Arborescence V2** de `../Structure/Arborescence V2.xlsx` :
+16 chapitres, 60 sous-chapitres et 321 références distinctes.
+Les chapitres et sous-chapitres suivent leur ordre de première apparition
+dans le classeur. Les colonnes `Titre` et `Format` renseignent les livrables
+de chaque page. Les intitulés et catégories du classeur sont conservés.
+
+Les cellules `Chapitre` vides aux lignes 69, 107, 108, 152 et 321 reprennent
+le chapitre de la ligne précédente : AMÉNAGEMENT URBAIN pour la ligne 69,
+VOIRIE pour les quatre autres. Les lignes 264 et 265 constituent un doublon
+exact du même livrable dans la même page ; une seule référence est affichée.
 
 ```text
 .
@@ -27,6 +35,7 @@ Starlight cherche les fichiers `.md` ou `.mdx` dans `src/content/docs/`.
 
 Les chapitres regroupent les pages dans le menu, sans page de sommaire.
 Les cartes de l’accueil ouvrent le premier sous-chapitre de chaque chapitre.
+Le menu ne contient pas de bouton « Accueil » ; le logo VRDP permet d’y revenir.
 Chaque sous-chapitre possède son propre fichier `<chapitre>/<sous-chapitre>.mdx`.
 Ajouter le contenu souhaité après l’en-tête YAML. Les intitulés du classeur
 ont été conservés ; les adresses utilisent des noms sans accents.
@@ -71,8 +80,11 @@ livrables:
 ---
 ```
 
-Les titres et liens ci-dessus sont des **exemples à remplacer**, pas des
-documents déjà ajoutés au site. `titre`, `type` et `lien` sont obligatoires.
+Les titres et liens ci-dessus sont des **exemples à remplacer**.
+`titre` et `type` sont obligatoires. `lien` est facultatif : sans lien,
+le livrable apparaît comme une référence en texte simple, sans faux bouton.
+Le classeur V2 ne contient aucune URL. Le lien et la note déjà renseignés
+pour un titre présent dans la même page sont conservés lors de cette refonte.
 `commentaire` est facultatif : omettre la ligne pour ne pas afficher de note.
 Il s’agit d’une note éditoriale en texte simple, modifiée dans le fichier MDX ;
 les visiteurs ne déposent pas de commentaires.

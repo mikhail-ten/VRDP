@@ -24,9 +24,15 @@ const groups = Object.entries(typesLivrables).map(([type, category]) => ({
 			<ul class="documents">
 				{group.documents.map((document) => (
 					<li class="document">
-						<a class="document-link" href={resolveDocumentLink(document.lien, import.meta.env.BASE_URL)}>
-							<span class="document-title">{document.titre}</span>
-						</a>
+						{document.lien ? (
+							<a class="document-entry document-link" href={resolveDocumentLink(document.lien, import.meta.env.BASE_URL)}>
+								<span class="document-title">{document.titre}</span>
+							</a>
+						) : (
+							<div class="document-entry">
+								<span class="document-title">{document.titre}</span>
+							</div>
+						)}
 						{document.commentaire && (
 							<p class="comment"><span class="comment-label">Note :</span> {document.commentaire}</p>
 						)}
@@ -50,7 +56,8 @@ const groups = Object.entries(typesLivrables).map(([type, category]) => ({
 	.count { color: var(--brand-muted); font: 0.85rem var(--font-body); }
 	.documents { border-left: 2px solid var(--type-color); }
 	.document + .document { border-top: 1px solid var(--brand-line); }
-	.document-link { display: block; padding: 0.3rem 0.65rem; color: var(--type-color); font-size: 0.95rem; line-height: 1.4; text-decoration: underline; text-decoration-color: currentColor; }
+	.document-entry { display: block; padding: 0.3rem 0.65rem; color: var(--type-color); font-size: 0.95rem; line-height: 1.4; }
+	.document-link { text-decoration: underline; text-decoration-color: currentColor; }
 	.document-link:hover { background: var(--type-background); }
 	.document-link:focus-visible { outline: 2px solid var(--type-color); outline-offset: -2px; }
 	.document-title { font-weight: 700; overflow-wrap: anywhere; }

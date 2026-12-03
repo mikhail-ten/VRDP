@@ -25,7 +25,7 @@ export const livrableSchema = z.object({
 	type: z.enum(['reglementaire', 'guide', 'rex', 'divers']),
 	lien: z.string().trim().refine(isDocumentLink, {
 		message: 'Utilisez une URL HTTP(S), /documents/fichier.pdf ou une URL file://. Pour un partage réseau, convertissez le chemin en URL file://serveur/partage/fichier.pdf.',
-	}),
+	}).optional(),
 	commentaire: z.string().trim().optional(),
 });
 

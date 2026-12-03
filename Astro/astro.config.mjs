@@ -28,7 +28,6 @@ export default defineConfig({
 				},
 			},
 			sidebar: [
-				{ label: 'Accueil', slug: '' },
 				...chapters.map((chapter) => ({
 					label: chapter.title,
 					collapsed: true,
